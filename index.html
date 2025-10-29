@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOHNREL TALISAYSAY| Creative Portfolio</title>
+  <style>
+ 
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #c0c4dd;
+      color: #edeff1;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      background: linear-gradient(45deg, #5e99ff, #ff9966);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff9966;
+    }
+
+    .hero {
+      height: 80vh;
+      background: url('images.jpg') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    .hero img {
+      width: 250px;
+      height: 200px;
+      border-radius: 100%;
+      border: 5px solid #829411;
+      object-fit: cover;
+      margin-bottom: 20px;
+      transition: transform 0.3s;
+    }
+
+    .hero img:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #ff9966, #ff5e62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      animation: glow 2s infinite alternate;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    section {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #ff9966;
+    }
+
+    .about p {
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(129, 94, 255, 0.5);
+    }
+
+    .card img, .card video {
+      width: 100%;
+      height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 15px;
+      transition: transform 0.3s;
+    }
+
+    .card img:hover, .card video:hover {
+      transform: scale(1.05);
+    }
+
+.skills-section {
+  padding: 40px 20px;
+  background: #149acf70;
+  text-align: center;
+}
+
+.skills-section h2 {
+  font-size: 28px;
+  color: #222;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.skill-item {
+  background: rgb(34, 130, 203);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.skill-item img {
+  width: 100px;
+  height: 100px;
+}
+
+.skill-item p {
+  margin-top: 30px;
+  font-weight: 600;
+}
+    
+
+    .vlogs iframe, .music iframe {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+    }
+
+    .add-media {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .add-media input { margin-right: 10px; padding: 5px; }
+    .add-media button {
+      padding: 5px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #059a05, #5eacff);
+      color: #0a1ac9;
+    }
+
+    .contact form {
+      max-width: 300px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact input, .contact textarea, .contact button {
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .contact input, .contact textarea { background: rgba(255,255,255,0.1); color: #eef1ef; }
+    .contact button { background: linear-gradient(90deg, #e9ebea, #1135d3); color: #fff; cursor: pointer; transition: transform 0.3s; }
+    .contact button:hover { transform: scale(1.05); }
+
+    footer { text-align: center; padding: 20px; background: #444c5d; }
+
+    @keyframes fadeInUp { 0% { opacity:0; transform: translateY(50px); } 100% { opacity:1; transform: translateY(0); } }
+    @keyframes glow { from { text-shadow:0 0 10px #ff9966; } to { text-shadow:0 0 20px #ff5e62; } }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; padding: 15px; }
+      nav { margin-top: 10px; }
+      .hero h2 { font-size: 2rem; }
+      .hero img { width: 140px; height: 140px; }
+    }
+      
+
+    .gallery-section {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #a18d17;
+}
+
+.gallery-section h2 {
+  font-size: 28px;
+  color: #222;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.6);
+  color: #abaeac;
+  font-size: 15px;
+  padding: 8px;
+  text-align: center;
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>JOHNREL TALISASAY</h1>
+  <nav>
+    <a href="#About">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#Photography">Photography</a>
+    <a href="#vlogs">vlogs</a>
+    <a href="#contact">Contact</a>
+     <a href="#Gallery">Gallery</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <img src="J.jpg" alt="JOHNREL TALISAYSAY">
+    <h2> I'm JOHNREL TALISAYSAY</h2>
+    <p> I’m a hardworking student who always strives to do my best in everything I do.
+       I believe that success comes from patience, dedication, and a positive attitude toward learning and growth.</p>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <h2>About Me</h2>
+  <p>
+   Hi! I'm <b>JOHNREL TALISAYSAY</b>, I am 19 years old. 
+   I currently live in Basak Gate, Lapu-Lapu City, and I am in my third year at Lapu-Lapu City College. 
+   I’m taking up a Bachelor of Science in Industrial Technology, major in Computer Technology.
+  </p>
+</section>
+
+          <section class="skills-section">
+  <h2>My Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <img src="adaptability.jpg" alt="ADAPTABILTY">
+      <p>ADAPTABILTY</p>
+    </div>
+    <div class="skill-item">
+      <img src="comunication.webp" alt="comunication">
+      <p>COMMUNICATION</p>
+    </div>
+    <div class="skill-item">
+      <img src="problem solving.jpg" alt="problem solving">
+      <p>PROBLEM SOLVING</p>
+    </div>
+    <div class="skill-item">
+      <img src="washes.jpg" alt="washes">
+      <p>WASHES DISHES</p>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+<!--Photography -->
+<section class="activities" id="activities">
+  <h2>Photography</h2>
+  <div class="add-media">
+    <input type="file" id="activityImageUpload" accept="image/*">
+    <button onclick="addActivityImage()">Add Activity Image</button>
+  </div>
+  <div class="cards" id="activityCards">
+    <div class="card">
+      <img src="4.jpg" alt="">
+      <h3>CONTRAST</h3>
+    </div>
+    <div class="card">
+      <img src="CV.jpg" alt="Science Fair">
+      <h3>PROXIMITY</h3>
+    </div>
+    <div class="card">
+      <img src="5.jpg" alt="Outreach Program">
+      <h3>THE RULE OF THIRD</h3>
+    </div>
+  </div>
+</section>
+
+<!-- Videography -->
+<section class="Videography" id="Videography">
+  <h2>Videography</h2>
+  <div class="add-media">
+    <input type="file" id="videoUpload" accept="video/*">
+    <button onclick="addVideo()">Add Video</button>
+  </div>
+  <div class="cards" id="vlogCards">
+    <div class="card">
+      <iframe src="ADVERTISING.mp4" allowfullscreen></iframe>
+      <p>Advertising activity</p>
+    </div>
+    <div class="card">
+      <iframe src="advitising 2.mp4" allowfullscreen></iframe>
+      <p>ACTIVITY  4 </p>
+    </div>
+  </div>
+</section>
+
+<!--gallery-->
+
+<section class="gallery-section">
+  <h2>Gallery</h2>
+
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="pokemon 1.jpg" alt="Pic 1">
+      <div class="caption"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="pokemon.webp" alt="Pic 2">
+      <div class="caption"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="1 (2).jpg" alt="Pic 3">
+      <div class="caption"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="ABOUT  ME copy.jpg" alt="Pic 4">
+      <div class="caption"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <h2>Contact Me</h2>
+  <form onsubmit="sendMail(event)">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<script>
+  function sendMail(event) {
+    event.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+
+    const mailto = `mailto:magan.jennilyn@llcc.edu.ph?subject=Message from ${encodeURIComponent(name)}&body=${encodeURIComponent(message + "\n\nFrom: " + email)}`;
+
+    alert("Thank you! Your email app will open now. ");
+
+    window.location.href = mailto;
+  }
+</script>
+
+<footer>
+  <p>© 2025 Johnrel Talisaysay| All Rights Reserved</p>
+</footer>
+
+
+
+<script>
+  // Scroll animation
+  const sections = document.querySelectorAll("section");
+  window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        sec.classList.add("visible");
+      }
+    });
+  });
+
+  // Add image dynamically for Favorites
+  function addImage() {
+    const input = document.getElementById('imageUpload');
+    if(input.files && input.files[0]) {
+      const file = input.files[0];
+      const url = URL.createObjectURL(file);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<img src="${url}" alt="New Image"><p>Newly added image 📸</p>`;
+      document.getElementById('favoriteCards').appendChild(card);
+      input.value = '';
+    } else alert('Please select an image to upload!');
+  }
+
+  // Add activity image dynamically
+  function addActivityImage() {
+    const input = document.getElementById('activityImageUpload');
+    if(input.files && input.files[0]) {
+      const file = input.files[0];
+      const url = URL.createObjectURL(file);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<img src="${url}" alt="New Activity Image"><p>Newly added activity 📸</p>`;
+      document.getElementById('activityCards').appendChild(card);
+      input.value = '';
+    } else alert('Please select an image to upload!');
+  }
+
+ // Add image dynamically for Favorites
+  function addImage() {
+    const input = document.getElementById('imageUpload');
+    if(input.files && input.files[0]) {
+      const file = input.files[0];
+      const url = URL.createObjectURL(file);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<img src="${url}" alt="New Image"><p>Newly added image 📸</p>`;
+      document.getElementById('favoriteCards').appendChild(card);
+      input.value = '';
+    } else alert('Please select an image to upload!');
+  }
+</script>
+
+</body>
+</html> 
